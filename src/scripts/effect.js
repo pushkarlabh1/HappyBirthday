@@ -22,6 +22,8 @@ $('document').ready(function(){
 		$(this).fadeOut('slow').delay(50).promise().done(function(){
 			$('#turn_on').fadeIn('slow');
 		});
+		// Prevent the associated message from disappearing
+		$('#message-text').show();
 	});
 
 	$('#play').click(function(){
@@ -131,68 +133,11 @@ $('document').ready(function(){
 		loopFive();
 		loopSix();
 		loopSeven();
-		
-		$(this).fadeOut('slow').delay(5000).promise().done(function(){
-			$('#invite_friends').fadeIn('slow');
-		});
-	});	
-
-	$('#invite_friends').click(function(){
-		 vw = $(window).width()/2;
-		 mid = $(window).height()/2;
-
-		 mid_diff = mid/12;
-		 vw_diff = vw/12;
-		$('#self').css({"display": "block", "bottom":'0px',"left":vw+'px'});
-		$('#self').animate({top:mid-mid_diff*4,left:vw},3000);
-
-		$('#f1').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f1').animate({top:mid-mid_diff*3,left:vw-vw_diff*3},3000);
-
-
-		$('#f2').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f2').animate({top:mid-mid_diff*3,left:vw+vw_diff*3},3000);
-
-
-		$('#f3').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f3').animate({top:mid-mid_diff*2,left:vw-vw_diff*4},3000);
-
-		$('#f4').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f4').animate({top:mid-mid_diff*2,left:vw+vw_diff*4},3000);
-
-		$('#f5').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f5').animate({top:mid-mid_diff,left:vw+vw_diff*5},3000);
-
-		$('#f6').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f6').animate({top:mid-mid_diff,left:vw-vw_diff*5},3000);
-
-		$('#f7').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f7').animate({top:mid,left:vw-vw_diff*6},3000);
-
-
-		$('#f8').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f8').animate({top:mid,left:vw+vw_diff*6},3000);
-
-
-		$('#f9').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f9').animate({top:mid+mid_diff*3,left:vw+vw_diff*2},3000);
-
-		$('#f10').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f10').animate({top:mid+mid_diff,left:vw-vw_diff*7},3000);
-
-
-		$('#f11').css({"display": "block", "top":500*Math.random()+'px',"right":'0px'});
-		$('#f11').animate({top:mid+mid_diff,left:vw+vw_diff*7},3000);
-
-
-		$('#f12').css({"display": "block", "top":500*Math.random()+'px',"left":'0px'});
-		$('#f12').animate({top:mid+mid_diff*3,left:vw-vw_diff*4},3000);
-
 
 		$(this).fadeOut('slow').delay(5000).promise().done(function(){
 			$('#cake_fadein').fadeIn('slow');
 		});
-	});	
+	});
 
 	$('#cake_fadein').click(function(){
 		$('#cake_pink').css("display", "block");
@@ -200,16 +145,59 @@ $('document').ready(function(){
 
 		$('#cake_pink').fadeIn('slow');
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
-			$('#dj_time').fadeIn('slow');
+			// Show a message to cut the cake and play birthday song
+			$('#cake_fadein').text("Please cut the cake").fadeIn('slow');
+
+			// Pause existing audio and play the "cut the cake" song
+			var audio = $('.song')[0];
+			audio.pause();
+			var audio1 = $('.song1')[0];
+			audio1.pause();
+
+			// Play the cut the cake song
+			var cutCakeAudio = $('#cutTheCakeSong')[0];
+			cutCakeAudio.currentTime = 0; // Reset to beginning
+			cutCakeAudio.play();
+
+			// After showing the message, simulate "cutting" and move to balloons animation
+			setTimeout(function(){
+				// Animate balloons flying again to represent the "cut the cake" experience
+				$('.balloon-border').animate({top:-500},8000);
+				$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
+				$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
+				loopOne();
+				loopTwo();
+				loopThree();
+				loopFour();
+				loopFive();
+				loopSix();
+				loopSeven();
+
+				// Show "Happy Birthday" message
+				$('body').append('<div id="hbd-message" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;font-size:3rem;font-weight:bold;color:white;text-shadow:2px 2px 4px black;background:rgba(0,0,0,0.7);padding:20px;border-radius:10px;">Happy Birthday Supriya!</div>');
+
+				setTimeout(function(){
+					$('#hbd-message').fadeOut(2000, function(){
+						$(this).remove();
+						$('#cake_fadein').fadeOut('slow').delay(500).promise().done(function(){
+							$('#dj_time').fadeIn('slow');
+						});
+					});
+				}, 3000);
+			}, 2000);
 		});
 	});
 
-	
- 
-		
+
+
+
 	$('#dj_time').click(function(){
 		var audio = $('.song')[0];
         audio.pause();
+
+        // Pause the cut the cake song if it's playing
+        var cutCakeAudio = $('#cutTheCakeSong')[0];
+        cutCakeAudio.pause();
 
         var audio1 = $('.song1')[0];
         audio1.play();
@@ -227,7 +215,7 @@ $('document').ready(function(){
 		$('#self').addClass('dance-one')
 		 $('#f9').addClass('dance-one')
 		$('#f10').addClass('dance-one')
-		
+
 		$('#bulb_yellow').addClass('bulb-glow-yellow-disco');
 		$('#bulb_red').addClass('bulb-glow-red-disco');
 		$('#bulb_blue').addClass('bulb-glow-blue-disco');
@@ -242,7 +230,7 @@ $('document').ready(function(){
 		$('#b2').attr('id','b22')
 		$('#b3').attr('id','b33')
 		$('#b4').attr('id','b44')
-		$('#b5').attr('id','b55')	
+		$('#b5').attr('id','b55')
 		$('#b6').attr('id','b66')
 		$('#b7').attr('id','b77')
 		$('#b11').animate({top:240, left: 0},500);
@@ -258,7 +246,7 @@ $('document').ready(function(){
 			$('#story').fadeIn('slow');
 		});
 	});
-	
+
 	$('#story').click(function(){
 		// var audio1 = $('.song1')[0];
   //       audio1.pause();
@@ -276,25 +264,59 @@ $('document').ready(function(){
 		$('#card').fadeIn('slow');
 
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
-			$('#picture_time').fadeIn('slow');
+			$('#dj_time').fadeIn('slow');
 		});
-	
-		
+
+
 	});
 
-	$('#picture_time').click(function(){
-		window.location.replace("src/html/surprise.html")
-		
+  $('#picture_time').click(function(){
+		$(this).fadeOut('slow').delay(1000).promise().done(function(){
+			// After clicking picture_time, show the balloons animation and wishes
+			$('.balloon-border').animate({top:-500},8000);
+			$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
+			$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
+			loopOne();
+			loopTwo();
+			loopThree();
+			loopFour();
+			loopFive();
+			loopSix();
+			loopSeven();
+
+			// Show "Happy Birthday" message
+			$('body').append('<div id="hbd-message" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;font-size:3rem;font-weight:bold;color:white;text-shadow:2px 2px 4px black;background:rgba(0,0,0,0.7);padding:20px;border-radius:10px;">Happy Birthday Supriya!</div>');
+
+			setTimeout(function(){
+				$('#hbd-message').fadeOut(2000, function(){
+					$(this).remove();
+					$('#picture_time').fadeOut('slow').delay(500).promise().done(function(){
+						$('#dj_time').fadeIn('slow');
+					});
+				});
+			}, 3000);
+		});
 	});
+
+  // Initialize the button click handlers
+  $(function() {
+    // Ensure the text message remains visible even after button clicks by using a persistent element
+    // The message is already in the HTML with ID 'message-text'
+  });
 });
 
 
 
 
+//alert('hello');
 
-  
-   
- 
+
+
+
+
+
+
+
 
 
 //alert('hello');

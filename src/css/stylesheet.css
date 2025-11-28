@@ -13,7 +13,7 @@ body {
 }
 .peach {
 	background-color: #FFDAB9;
-	
+
 }
 .peach-after {
 	-webkit-animation:peach_alive linear 8s infinite;
@@ -1371,16 +1371,16 @@ body {
 @-webkit-keyframes dance_rotate_one {
 	0% {
 		-webkit-transform:  translate(0px,0px) rotate(10deg);
-		
+
 
 	}
 	50% {
 		-webkit-transform:  translate(-20px,10px) rotate(-10deg);
-		
+
 	}
 	100% {
 		-webkit-transform: translate(0px,0px) rotate(10deg) ;
-		
+
 	}
 }
 @-moz-keyframes dance_rotate_one {
@@ -2075,4 +2075,77 @@ font-family: 'Lobster', cursive;
   to {
     opacity: 1;
   }
+}
+
+/* --- Banner enlarge changes --- */
+.bannar.center, .bannar.bannar-come {
+  transform-origin: center;
+  transform: scale(1.6); /* enlarge the sticker/banner */
+  transition: transform 220ms ease;
+  max-width: none !important;
+}
+
+/* If the banner is an image inside a container that centers it, ensure it is not limited by width */
+.bannar.center img, .bannar.bannar-come img {
+  width: auto;
+  max-width: none !important;
+}
+
+/* Make sure the wobble/HappyBirthday text increases too (fallback) */
+.animated.infinite.wobble {
+  font-size: 2.2rem !important;
+}
+
+/* Cut the cake section styles */
+.cut-the-cake-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 10000;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cake-wrapper {
+  position: relative;
+  width: 320px;
+  max-width: 80%;
+  user-select: none;
+}
+
+.ctc-knife {
+  position: absolute;
+  top: -20px;
+  left: 10px;
+  width: 120px;
+  cursor: grab;
+  transform-origin: 20% 80%;
+  transition: transform 80ms linear;
+  z-index: 100;
+}
+
+.ctc-knife:active {
+  cursor: grabbing;
+}
+
+.ctc-instructions {
+  color: white;
+  margin: 12px 0;
+  font-size: 1.2em;
+}
+
+.btn {
+  margin-top: 8px;
+  background-color: #8b6a60;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
 }
