@@ -248,11 +248,15 @@ $('document').ready(function(){
 	});
 
 	$('#story').click(function(){
-		// var audio1 = $('.song1')[0];
-  //       audio1.pause();
+		// Pause the disco song if playing
+		var audio1 = $('.song1')[0];
+        audio1.pause();
 
-  //       var audio2 = $('.song')[0];
-  //       audio2.play();
+		// Play the hbd.mp3 song
+		var audio = $('.song')[0];
+		audio.currentTime = 0; // Reset to beginning
+		audio.play();
+
 		$(this).fadeOut('slow');
 		$('#card').css("display", "block");
 		$('#card').show();
